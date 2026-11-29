@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ты прекрасна ❤️</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    #51223f,
+    #21152d 70%,
+    #151323
+  );
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.container {
+  text-align: center;
+  padding: 30px;
+}
+
+.heart-box {
+  position: relative;
+  width: 240px;
+  height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+}
+
+.heart {
+  font-size: 120px;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+  animation:
+    heartbeat 1.15s ease-in-out infinite,
+    glow 2s ease-in-out infinite;
+  transition: filter 0.2s;
+}
+
+.heart:active {
+  filter: drop-shadow(0 0 40px #ff9acb);
+}
+
+h1 {
+  margin-top: 16px;
+  font-size: 32px;
+  color: #ffe0ed;
+  text-shadow: 0 0 18px #ff6ca8;
+}
+
+.subtitle {
+  margin-top: 12px;
+  color: #e9a9c8;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.hint {
+  margin-top: 25px;
+  color: #d9a8c4;
+  font-size: 12px;
+}
+
+.spark {
+  position: absolute;
+  pointer-events: none;
+  animation: float 1.5s ease-out forwards;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+  60% { transform: scale(1); }
+}
+
+@keyframes glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 12px #ff397f);
+  }
+  50% {
+    filter: drop-shadow(0 0 30px #ff80b5);
+  }
+}
+
+@keyframes float {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(.5) rotate(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120px) scale(1.4) rotate(30deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="heart-box">
+    <div class="heart" id="heart">❤️</div>
+    <div id="sparks"></div>
+  </div>
+
+  <h1>Ты прекрасна</h1>
+
+  <div class="subtitle">✧ WITH LOVE ✧</div>
+
+  <div class="hint">Нажми на сердечко ❤️</div>
+
+</div>
+
+<script>
+const heart = document.getElementById("heart");
+const sparks = document.getElementById("sparks");
+
+function createEffect() {
+  for (let i = 0; i < 12; i++) {
+    const spark = document.createElement("span");
+
+    spark.className = "spark";
+    spark.textContent = ["💗", "💕", "✨", "💖", "❤️"][i % 5];
+
+    spark.style.left = (10 + Math.random() * 80) + "%";
+    spark.style.top = (35 + Math.random() * 55) + "%";
+    spark.style.animationDelay = (Math.random() * 0.3) + "s";
+
+    sparks.appendChild(spark);
+
+    setTimeout(() => {
+      spark.remove();
+    }, 1900);
+  }
+}
+
+heart.addEventListener("click", createEffect);
+</script>
+
+</body>
+</html>
