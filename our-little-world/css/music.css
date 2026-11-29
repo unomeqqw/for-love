@@ -1,0 +1,19 @@
+.music-player { max-width:750px; }
+.music-tabs { display:flex; gap:10px; margin-bottom:22px; }
+.music-tab { flex:1; background:#fff0f6; color:#b6537c; box-shadow:none; padding:14px 8px; }
+.music-tab.active { background:linear-gradient(120deg,#ff80ae,#e34d91); color:white; }
+.music-list { display:grid; gap:9px; }
+.music-track { display:flex; align-items:center; gap:12px; padding:13px; border-radius:15px; background:#fff6fa; border:1px solid #f8e0e9; text-align:left; }
+.music-track.playing { background:#ffe5ef; border-color:#f5a8c5; }
+.track-number { color:#d77a9c; font-size:12px; min-width:20px; }
+.track-info { flex:1; min-width:0; }
+.track-info strong { display:block; font-size:12px; color:#a33d69; overflow-wrap:anywhere; }
+.track-info small { display:block; color:#b98a9e; font-size:10px; margin-top:5px; }
+.track-play { padding:9px 12px; font-size:12px; flex-shrink:0; }
+.track-play:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+.player-bottom { margin-top:22px; padding:20px; border-radius:20px; background:#fff0f6; text-align:center; }
+.music-note { font-size:35px; margin-bottom:8px; }
+.now-playing { color:#a33d69; font-size:13px; min-height:20px; }
+.player-bottom audio { width:100%; margin-top:15px; height:40px; }
+.player-hint { font-size:10px; color:#b98a9e; line-height:1.7; margin:12px 0 0; }
+@media(max-width:450px) { .music-player { padding:15px; } .music-track { gap:8px; padding:10px; } .track-play { padding:8px 10px; } }

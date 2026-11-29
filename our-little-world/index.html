@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f6">
+  <title>Our Little World ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/music.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="js/counter.js" defer></script>
+  <script src="js/letters.js" defer></script>
+  <script src="js/compliments.js" defer></script>
+  <script src="js/music.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#home">Our Little World ♡</a>
+  <nav aria-label="Основная навигация">
+    <a href="#home">Главная</a><a href="#counter">Наши дни</a>
+    <a href="#letters">Письма</a><a href="#music">Музыка</a>
+    <a href="#compliments">Комплименты</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="eyebrow">✧ НАША МАЛЕНЬКАЯ ВСЕЛЕННАЯ ✧</div>
+      <h1>Ты прекрасна</h1>
+      <button class="hero-heart" id="heart" type="button" aria-label="Создать сердечки">❤️</button>
+      <p>В этом мире есть один особенный человек...</p>
+      <p>И это ты ♡</p>
+    </div>
+    <div id="particles" aria-hidden="true"></div>
+  </section>
+
+  <section id="counter" class="section">
+    <h2 class="section-title">Наши дни ♡</h2>
+    <p class="section-description">Каждый день вместе — маленькое счастье</p>
+    <div class="card counter-card">
+      <p>Мы вместе уже...</p>
+      <div class="counter-grid">
+        <div class="time-box"><strong id="days">0</strong><span>ДНЕЙ</span></div>
+        <div class="time-box"><strong id="hours">0</strong><span>ЧАСОВ</span></div>
+        <div class="time-box"><strong id="minutes">0</strong><span>МИНУТ</span></div>
+        <div class="time-box"><strong id="seconds">0</strong><span>СЕКУНД</span></div>
+      </div>
+      <label class="date-label" for="startDate">Наша особенная дата ♡</label>
+      <input type="date" id="startDate">
+      <p id="dateMessage" class="date-message">Выбери дату начала отношений</p>
+    </div>
+  </section>
+
+  <section id="letters" class="section section-tinted">
+    <h2 class="section-title">Маленькие письма 💌</h2>
+    <p class="section-description">Открывай, когда захочется немного любви</p>
+    <div class="letters-grid" id="lettersGrid"></div>
+  </section>
+
+  <section id="music" class="section">
+    <h2 class="section-title">Our Music ♡</h2>
+    <p class="section-description">Музыка, которая помогает нам</p>
+    <div class="music-player card">
+      <div class="music-tabs">
+        <button class="music-tab active" id="myMusicTab" type="button" data-playlist="mine">🎧 Мой плейлист</button>
+        <button class="music-tab" id="herMusicTab" type="button" data-playlist="hers">🎀 Её плейлист</button>
+      </div>
+      <div id="musicList" class="music-list"></div>
+      <div class="player-bottom">
+        <div class="music-note">🎵</div>
+        <div id="musicNowPlaying" class="now-playing">Выбери свою любимую песню ♡</div>
+        <audio id="musicAudio" controls preload="none"></audio>
+        <p class="player-hint">Положи свои аудиофайлы в папки music/mine и music/hers. Имена файлов указаны в списке ниже.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="compliments" class="section section-tinted">
+    <h2 class="section-title">Для тебя ✨</h2>
+    <p class="section-description">Здесь всегда найдётся что-то приятное</p>
+    <div class="card compliment-card">
+      <div class="compliment" id="compliment" aria-live="polite">Ты делаешь этот мир прекраснее ❤️</div>
+      <button id="newCompliment" type="button">Ещё комплимент 💗</button>
+    </div>
+  </section>
+</main>
+
+<footer>♡<br>Сделано от Ростика с любовью для тебя<br><span>Our Little World © 2026</span></footer>
+
+<div class="modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+  <div class="modal-content">
+    <div class="modal-emoji">💌</div>
+    <h2 id="letterTitle">Для тебя</h2>
+    <p id="letterText"></p>
+    <button id="closeLetter" type="button">Закрыть ♡</button>
+  </div>
+</div>
+</body>
+</html>
